@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HA-StealthProxy</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="icons/LOGO-Main.png" class="logo" alt="Extension Logo">
+        <div class="brand-info">
+          <h1 class="ext-title">HA-StealthProxy</h1>
+          <p class="tagline">Stealth Proxy & Fake Location GPS</p>
+        </div>
+      </div>
+      <button id="themeBtn" class="theme-toggle" title="Toggle Theme" aria-label="Toggle Theme">
+        <img id="themeIcon" src="icons/moon.png" alt="Theme Icon" />
+      </button>
+    </header>
+
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+      <button class="tab-btn active" data-tab="usage">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+          <path d="M6.271 5.055a.5.5 0 0 1 .866 0L8 7.236l.863-2.181a.5.5 0 0 1 .866 0L10.5 7.5l1.771-3.445a.5.5 0 0 1 .866 0L13.5 7.5l1.771-3.445a.5.5 0 0 1 .866 0L16.5 7.5l-2.5 5-5-5z"/>
+        </svg>
+        Kết Nối
+      </button>
+      <button class="tab-btn" data-tab="config">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/>
+          <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.434-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.292-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.292c.415.764-.42 1.6-1.185 1.184l-.292-.159a1.873 1.873 0 0 0-2.692 1.116l-.094.319c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.693-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.292A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"/>
+        </svg>
+        Cấu hình
+      </button>
+    </div>
+
+    <main class="main-content">
+      
+      <!-- TAB 1: Bắt đầu (Usage) -->
+      <div id="tabUsage" class="tab-content active">
+        
+        <!-- Proxy Selection -->
+        <section class="card" id="proxySelectionSection">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg class="icon-title" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/>
+                <circle cx="4" cy="4" r="1.5"/>
+                <circle cx="12" cy="4" r="1.5"/>
+                <circle cx="4" cy="12" r="1.5"/>
+                <circle cx="12" cy="12" r="1.5"/>
+                <circle cx="8" cy="8" r="1.5"/>
+                <path d="M4 4 L8 8 M12 4 L8 8 M4 12 L8 8 M12 12 L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              </svg>
+              Chọn Proxy
+            </h2>
+          </div>
+          
+          <div class="field full-width">
+            <label for="selectedProxyUsage">
+              <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/>
+                <path d="M4.5 7.5a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1z"/>
+              </svg>
+              Proxy đã lưu
+            </label>
+            <select id="selectedProxyUsage">
+              <option value="">-- Chọn proxy để sử dụng --</option>
+            </select>
+          </div>
+          
+          <div id="selectedProxyInfo" class="selected-proxy-info" style="display:none;">
+            <div class="proxy-info-card">
+              <div class="proxy-info-header">
+                <span class="proxy-info-type" id="selectedProxyType">HTTP</span>
+                <span class="proxy-info-name" id="selectedProxyName">–</span>
+              </div>
+              <div class="proxy-info-details">
+                <span id="selectedProxyDetails">–</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rule Config Selection -->
+        <section class="card" id="ruleConfigSelectionSection">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg class="icon-title" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V2.5a.5.5 0 0 0-.5-.5z"/>
+                <path d="M2 2h12v12H2zm2 1v10h8V3zm1 1h6v1H5zm0 2h6v1H5zm0 2h6v1H5zm0 2h4v1H5z"/>
+              </svg>
+              Chọn Rule Config
+            </h2>
+          </div>
+          
+          <div class="field full-width">
+            <label for="selectedRuleConfigUsage">
+              <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V2.5a.5.5 0 0 0-.5-.5z"/>
+                <path d="M2 2h12v12H2zm2 1v10h8V3zm1 1h6v1H5zm0 2h6v1H5zm0 2h6v1H5zm0 2h4v1H5z"/>
+              </svg>
+              Rule Config đã lưu
+            </label>
+            <select id="selectedRuleConfigUsage">
+              <option value="">-- Chọn Rule Config (tùy chọn) --</option>
+            </select>
+          </div>
+          
+          <div id="selectedRuleConfigInfo" class="selected-proxy-info" style="display:none;">
+            <div class="proxy-info-card">
+              <div class="proxy-info-header">
+                <span class="proxy-info-type">RULE</span>
+                <span class="proxy-info-name" id="selectedRuleConfigName">–</span>
+              </div>
+              <div class="proxy-info-details">
+                <span id="selectedRuleConfigDetails">PAC Rules đã được áp dụng</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Connected Status View -->
+        <section id="connectedView" class="card connected-view" style="display:none;">
+          <!-- Status Header -->
+          <div class="connected-status-header">
+            <div class="status-badge">
+              <div class="status-dot"></div>
+              <span>Đang hoạt động</span>
+            </div>
+            <div class="status-time" id="connectedTime">–</div>
+          </div>
+
+          <!-- Proxy Info -->
+          <div class="connected-info-section">
+            <div class="info-section-header">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/>
+                <circle cx="4" cy="4" r="1.5"/>
+                <circle cx="12" cy="4" r="1.5"/>
+                <circle cx="4" cy="12" r="1.5"/>
+                <circle cx="12" cy="12" r="1.5"/>
+                <circle cx="8" cy="8" r="1.5"/>
+                <path d="M4 4 L8 8 M12 4 L8 8 M4 12 L8 8 M12 12 L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              </svg>
+              <span>Thông tin Proxy</span>
+            </div>
+            <div class="info-grid three-columns">
+              <div class="info-item">
+                <span class="info-label">IP</span>
+                <span class="info-value" id="connectedProxyIP">–</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Port</span>
+                <span class="info-value" id="connectedProxyPort">–</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Country</span>
+                <span class="info-value" id="connectedProxyCountry">–</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule Config Info (if applied) -->
+          <div class="connected-info-section" id="connectedRuleConfigSection" style="display:none;">
+            <div class="info-section-header">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V2.5a.5.5 0 0 0-.5-.5z"/>
+                <path d="M2 2h12v12H2zm2 1v10h8V3zm1 1h6v1H5zm0 2h6v1H5zm0 2h6v1H5zm0 2h4v1H5z"/>
+              </svg>
+              <span>Rule Config</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Rule đang áp dụng</span>
+              <span class="info-value" id="connectedRuleConfigName">–</span>
+            </div>
+          </div>
+
+          <!-- Location & Performance -->
+          <div class="connected-info-section">
+            <div class="info-section-header">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+              </svg>
+              <span>Vị trí & Hiệu suất</span>
+            </div>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Vị trí</span>
+                <div class="info-value-with-icon">
+                  <span id="flagConnected" class="flag">🏳️</span>
+                  <span id="geoTextConnected" class="geo-text">–</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Ping</span>
+                <div class="info-value-with-icon ping-value">
+                  <div id="pingDotConnected" class="ping-dot"></div>
+                  <span id="pingTextConnected">–</span>
+                  <button id="refreshPingBtnConnected" class="btn-icon-tiny" title="Làm mới ping" aria-label="Refresh Ping">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                      <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                      <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proxy Not Working Alert -->
+          <div class="proxy-status-warning proxy-status-error" id="proxyNotWorkingAlert" style="display:none;">
+            <div class="warning-content">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/>
+              </svg>
+              <div class="warning-text">
+                <strong>⚠️ Proxy không hoạt động!</strong>
+                <br>
+                <small>Internet đã bị block để tránh Chrome fallback về DIRECT. Vui lòng kiểm tra lại thông tin proxy hoặc tắt proxy để tiếp tục sử dụng internet.</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <button id="disconnectBtn" class="btn btn-danger btn-full connected-disconnect-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+              <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/>
+            </svg>
+            Ngắt kết nối
+          </button>
+        </section>
+
+        <!-- Status Bar -->
+        <section id="statusBarSection" class="card status-card">
+          <div class="status-bar">
+            <div class="status-item ping-section">
+              <div id="pingDot" class="ping-dot"></div>
+              <span id="pingText">Ping: –</span>
+              <button id="refreshPingBtn" class="btn-icon-small" title="Làm mới ping" aria-label="Refresh Ping">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                  <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="status-item">
+              <span id="flagMain" class="flag">🏳️</span>
+              <span id="geoTextMain" class="geo-text">–</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Visited Sites -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg class="icon-title" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm0 2.441V13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.64L8.5 10.5z"/>
+                <path d="M2.5 5.5a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5z"/>
+              </svg>
+              Trang đã truy cập
+            </h2>
+            <button id="refreshSites" class="btn btn-icon" title="Làm mới danh sách" aria-label="Refresh Sites">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+              </svg>
+            </button>
+          </div>
+          <ul id="sitesList" class="sites-list">
+            <li class="site-item muted">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm0 2.441V13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.64L8.5 10.5z"/>
+              </svg>
+              Chưa có trang nào
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- TAB 2: Cấu hình Proxy -->
+      <div id="tabConfig" class="tab-content">
+        
+        <!-- Proxy List -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg class="icon-title" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/>
+                <circle cx="4" cy="4" r="1.5"/>
+                <circle cx="12" cy="4" r="1.5"/>
+                <circle cx="4" cy="12" r="1.5"/>
+                <circle cx="12" cy="12" r="1.5"/>
+                <circle cx="8" cy="8" r="1.5"/>
+                <path d="M4 4 L8 8 M12 4 L8 8 M4 12 L8 8 M12 12 L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              </svg>
+              Proxy đã lưu
+            </h2>
+          </div>
+          
+          <div id="proxyList" class="proxy-list">
+            <!-- Proxy items will be rendered here -->
+            <div class="proxy-list-empty">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16" class="empty-icon">
+                <path d="M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 1h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1"/>
+                <path d="M1 5h14v1H1zm0 2h14v1H1zm0 2h14v1H1zm0 2h14v1H1z"/>
+              </svg>
+              <p class="empty-text">Chưa có proxy nào được lưu</p>
+            </div>
+          </div>
+          
+          <button id="addProxyBtn" class="btn btn-primary btn-full" style="margin-top: 16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+            </svg>
+            Thêm Proxy
+          </button>
+        </section>
+
+        <!-- Proxy Configuration Form (Hidden by default) -->
+        <section id="proxyConfigForm" class="card" style="display:none;">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg class="icon-title" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V2.5a.5.5 0 0 0-.5-.5z"/>
+                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+              </svg>
+              <span id="formTitle">Thêm Proxy mới</span>
+            </h2>
+            <button id="closeFormBtn" class="btn btn-icon" title="Đóng form" aria-label="Close Form">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="form-section">
+            <div class="form-group">
+              <h3 class="form-group-title">Thông tin kết nối</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="proxyType">
+                    <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V2.5a.5.5 0 0 0-.5-.5z"/>
+                      <path d="M8 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 4M4 6.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5"/>
+                    </svg>
+                    Loại Proxy
+                  </label>
+                  <select id="proxyType">
+                    <option value="http">HTTP</option>
+                    <option value="https">HTTPS</option>
+                    <option value="socks5">SOCKS5</option>
+                  </select>
+                </div>
+                
+                <div class="field">
+                  <label for="proxyMode">
+                    <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/>
+                      <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.434-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52z"/>
+                    </svg>
+                    Chế độ
+                  </label>
+                  <select id="proxyMode">
+                    <option value="fixed">Fixed Server</option>
+                    <option value="pac">PAC Rules</option>
+                  </select>
+                </div>
+                
+                <div class="field full-width">
+                  <label for="proxyHost">
+                    <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                      <path d="M4.5 7.5a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1z"/>
+                    </svg>
+                    Host (IP)
+                  </label>
+                  <input id="proxyHost" type="text" placeholder="123.456.789.10" autocomplete="off">
+                </div>
+                
+                <div class="field">
+                  <label for="proxyPort">
+                    <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0"/>
+                      <path d="M7.5 4.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5z"/>
+                    </svg>
+                    Port
+                  </label>
+                  <input id="proxyPort" type="number" placeholder="443" min="1" max="65535">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <h3 class="form-group-title">Xác thực</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="proxyUser">
+                    <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664z"/>
+                    </svg>
+                    Username
+                  </label>
+                  <input id="proxyUser" type="text" placeholder="User Proxy" autocomplete="username">
+                </div>
+                
+                <div class="field">
+                  <label for="proxyPass">
+                    <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2M5 8h6a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1"/>
+                    </svg>
+                    Password
+                  </label>
+                  <input id="proxyPass" type="password" placeholder="Pass Proxy" autocomplete="current-password">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" id="pacRulesGroup" style="display:none;">
+              <h3 class="form-group-title">PAC Rules</h3>
+              <div class="field full-width">
+                <label for="pacRules">Quy tắc PAC</label>
+                <textarea id="pacRules" rows="8" placeholder="function FindProxyForURL(url, host) {&#10;  return 'PROXY proxy.example.com:8080';&#10;}" style="font-family: 'Courier New', monospace; font-size: 12px;"></textarea>
+              </div>
+              <div class="field full-width" style="margin-top: 10px;">
+                <button type="button" id="importShadowRocketBtn" class="btn btn-secondary" style="width: 100%;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+                    <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+                  </svg>
+                  Import ShadowRocket Config (.conf)
+                </button>
+                <input type="file" id="shadowRocketFileInput" accept=".conf" style="display: none;">
+                <p style="margin-top: 8px; font-size: 12px; color: var(--text-secondary);">
+                  Import file config ShadowRocket để tự động tạo PAC rules cho Meta services (Facebook, Instagram, WhatsApp, etc.)
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button id="saveProxyBtn" class="btn btn-primary btn-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H9.5a1 1 0 0 0-1-1H2zm7.5 1v2h3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h3V2z"/>
+              </svg>
+              <span id="saveBtnText">Lưu Proxy</span>
+            </button>
+            <button id="cancelFormBtn" class="btn btn-secondary btn-full" style="margin-top: 10px;">
+              Hủy
+            </button>
+          </div>
+          
+          <input type="hidden" id="editingProxyIndex" value="">
+        </section>
+
+        <!-- Rule Configs List -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg class="icon-title" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V2.5a.5.5 0 0 0-.5-.5z"/>
+                <path d="M2 2h12v12H2zm2 1v10h8V3zm1 1h6v1H5zm0 2h6v1H5zm0 2h6v1H5zm0 2h4v1H5z"/>
+              </svg>
+              Rule Config đã lưu
+            </h2>
+          </div>
+          
+          <div id="ruleConfigList" class="proxy-list">
+            <!-- Rule Config items will be rendered here -->
+            <div class="proxy-list-empty">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16" class="empty-icon">
+                <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V2.5a.5.5 0 0 0-.5-.5z"/>
+                <path d="M2 2h12v12H2zm2 1v10h8V3zm1 1h6v1H5zm0 2h6v1H5zm0 2h6v1H5zm0 2h4v1H5z"/>
+              </svg>
+              <p class="empty-text">Chưa có Rule Config nào được lưu</p>
+            </div>
+          </div>
+          
+          <button id="addRuleConfigBtn" class="btn btn-primary btn-full" style="margin-top: 16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+            </svg>
+            Thêm Rule Config
+          </button>
+        </section>
+
+        <!-- Rule Config Form (Hidden by default) -->
+        <section id="ruleConfigForm" class="card" style="display:none;">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg class="icon-title" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V2.5a.5.5 0 0 0-.5-.5z"/>
+                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+              </svg>
+              <span id="ruleConfigFormTitle">Thêm Rule Config mới</span>
+            </h2>
+            <button id="closeRuleConfigFormBtn" class="btn btn-icon" title="Đóng form" aria-label="Close Form">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="form-section">
+            <div class="form-group">
+              <h3 class="form-group-title">Thông tin Rule Config</h3>
+              <div class="form-grid">
+                <div class="field full-width">
+                  <label for="ruleConfigName">
+                    <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664z"/>
+                    </svg>
+                    Tên Rule Config
+                  </label>
+                  <input id="ruleConfigName" type="text" placeholder="Ví dụ: Meta Proxy Rules" autocomplete="off">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <h3 class="form-group-title">PAC Rules</h3>
+              <div class="field full-width">
+                <label for="ruleConfigPACRules">Quy tắc PAC</label>
+                <textarea id="ruleConfigPACRules" rows="8" placeholder="function FindProxyForURL(url, host) {&#10;  return 'PROXY proxy.example.com:8080';&#10;}" style="font-family: 'Courier New', monospace; font-size: 12px;"></textarea>
+              </div>
+              <div class="field full-width" style="margin-top: 10px;">
+                <button type="button" id="importShadowRocketForRuleBtn" class="btn btn-secondary" style="width: 100%;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+                    <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+                  </svg>
+                  Import ShadowRocket Config (.conf)
+                </button>
+                <input type="file" id="shadowRocketFileInputForRule" accept=".conf" style="display: none;">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button id="saveRuleConfigBtn" class="btn btn-primary btn-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H9.5a1 1 0 0 0-1-1H2zm7.5 1v2h3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h3V2z"/>
+              </svg>
+              <span id="saveRuleConfigBtnText">Lưu Rule Config</span>
+            </button>
+            <button id="cancelRuleConfigFormBtn" class="btn btn-secondary btn-full" style="margin-top: 10px;">
+              Hủy
+            </button>
+          </div>
+          
+          <input type="hidden" id="editingRuleConfigIndex" value="">
+        </section>
+
+
+      </div>
+
+    </main>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification">
+      <div class="notification-content">
+        <span id="notificationIcon" class="notification-icon"></span>
+        <p id="notificationMessage" class="notification-message"></p>
+      </div>
+      <button id="notificationClose" class="notification-close" title="Đóng" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Copyright <a href="https://t.me/hoanganhdev" target="_blank" rel="noopener">HASOFTWARE</a></p>
+    </footer>
+
+  </div>
+
+  <script src="shadowrocket-parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

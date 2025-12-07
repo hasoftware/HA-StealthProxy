@@ -1,0 +1,59 @@
+{
+  "name": "HA-StealthProxy",
+  "short_name": "HA-StealthProxy",
+  "version": "1.0.3",
+  "manifest_version": 3,
+  "description": "Stealth Proxy & Fake Location Extension",
+  "action": {
+    "default_title": "HA-StealthProxy",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/LOGO-Main.png",
+      "32": "icons/LOGO-Main.png",
+      "48": "icons/LOGO-Main.png",
+      "128": "icons/LOGO-Main.png"
+    }
+  },
+  "permissions": [
+  "proxy",
+  "webRequest",
+  "webRequestBlocking",
+  "webRequestAuthProvider",
+  "storage",
+  "tabs",
+  "debugger",
+  "webNavigation",
+  "scripting"
+],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://*.instagram.com/*",
+        "*://*.accountscenter.facebook.com/*",
+        "*://*.google.com/maps/*",
+        "*://maps.google.com/*",
+        "*://*.googleapis.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/LOGO-Main.png",
+    "32": "icons/LOGO-Main.png",
+    "48": "icons/LOGO-Main.png",
+    "128": "icons/LOGO-Main.png"
+  },
+  "author": "HA THIEN NHAN",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ipwho.is https://www.google.com; frame-ancestors 'none';"
+  }
+}

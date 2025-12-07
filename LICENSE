@@ -1,0 +1,74 @@
+HA-StealthProxy License
+
+Copyright (c) 2025 HASOFTWARE
+
+All rights reserved.
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. DEFINITIONS
+
+"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by this document.
+
+"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+
+"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+"Source Code" shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+"Object Code" shall mean any form resulting from mechanical transformation or translation of a Source Code form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+"Derivative Works" shall mean any work, whether in Source Code or Object Code form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship.
+
+"Work" shall mean the work of authorship, whether in Source Code or Object Code form, made available under this License.
+
+2. GRANT OF LICENSE
+
+Subject to the terms and conditions of this License, Licensor hereby grants You a worldwide, royalty-free, non-exclusive, non-transferable, and non-sublicensable license to:
+
+a) Use the Work for personal, educational, or research purposes only;
+
+b) Study and learn from the Source Code;
+
+c) Reference the Source Code in your own projects for educational purposes.
+
+3. RESTRICTIONS
+
+The following restrictions apply to Your use of the Work:
+
+a) COMMERCIAL USE PROHIBITED: You may NOT use the Work, or any portion thereof, for any commercial purpose whatsoever, including but not limited to:
+
+- Selling, licensing, or sublicensing the Work or any Derivative Works;
+- Using the Work in any product or service that is sold, licensed, or otherwise monetized;
+- Using the Work in any commercial application, service, or product;
+- Incorporating the Work into any commercial software or service.
+
+b) NO DISTRIBUTION: You may NOT distribute, publish, or make available the Work or any Derivative Works to third parties, except as explicitly permitted under Section 2.
+
+c) NO MODIFICATION FOR DISTRIBUTION: You may NOT create Derivative Works based on the Work for the purpose of distribution, publication, or making available to third parties.
+
+d) NO COPYING: You may NOT copy, reproduce, or duplicate the Source Code or Object Code of the Work, except for the purposes explicitly permitted under Section 2.
+
+e) ATTRIBUTION REQUIRED: If You reference or use portions of the Work in Your own projects for educational purposes, You must include appropriate attribution to the original Work and Licensor.
+
+4. INTELLECTUAL PROPERTY RIGHTS
+
+The Work is protected by copyright and other intellectual property laws. This License does not grant You any rights to use the Licensor's trademarks, service marks, trade names, logos, or other distinctive brand features.
+
+5. NO WARRANTY
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.
+
+6. TERMINATION
+
+This License and the rights granted hereunder will terminate automatically if You fail to comply with terms herein. Upon termination, You must destroy all copies of the Work in Your possession or control.
+
+7. MISCELLANEOUS
+
+a) This License constitutes the entire agreement between the parties with respect to the Work licensed hereunder.
+
+b) If any provision of this License is held to be unenforceable, such provision shall be reformed only to the extent necessary to make it enforceable.
+
+c) This License shall be governed by and construed in accordance with the laws of the jurisdiction in which the Licensor resides.
+
+END OF TERMS AND CONDITIONS
