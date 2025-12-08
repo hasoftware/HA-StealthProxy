@@ -1,7 +1,7 @@
 {
   "name": "HA-StealthProxy",
   "short_name": "HA-StealthProxy",
-  "version": "1.0.3",
+  "version": "1.2.0",
   "manifest_version": 3,
   "description": "Stealth Proxy & Fake Location Extension",
   "action": {
@@ -17,7 +17,6 @@
   "permissions": [
   "proxy",
   "webRequest",
-  "webRequestBlocking",
   "webRequestAuthProvider",
   "storage",
   "tabs",
@@ -31,14 +30,13 @@
   "content_scripts": [
     {
       "matches": [
-        "*://*.facebook.com/*",
-        "*://*.instagram.com/*",
-        "*://*.accountscenter.facebook.com/*",
-        "*://*.google.com/maps/*",
-        "*://maps.google.com/*",
-        "*://*.googleapis.com/*"
+        "<all_urls>"
       ],
-      "js": ["content.js"],
+      "js": [
+        "modules/fingerprinting-protection.js",
+        "modules/user-agent-rotation.js",
+        "content.js"
+      ],
       "run_at": "document_start",
       "all_frames": true
     }
@@ -54,6 +52,6 @@
   },
   "author": "HA THIEN NHAN",
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ipwho.is https://www.google.com; frame-ancestors 'none';"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ipwho.is https://www.google.com https://api.ipify.org http://ip-api.com; frame-ancestors 'none';"
   }
 }

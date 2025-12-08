@@ -28,22 +28,28 @@ function parseShadowRocketToPAC(configText, proxyConfig) {
     
     if (!inRuleSection) continue;
     
-    // Parse rule: TYPE, PATTERN, POLICY
+    // Skip special rules that can't be converted to PAC (AND, OR, NOT, etc.)
+    const specialRuleTypes = ['AND', 'OR', 'NOT', 'FINAL'];
     const parts = line.split(',').map(p => p.trim());
     if (parts.length < 2) continue;
     
     const ruleType = parts[0];
+    
+    // Skip special rules that can't be converted to PAC
+    if (specialRuleTypes.includes(ruleType)) {
+      continue;
+    }
+    
     const pattern = parts[1];
     const policy = parts[2] || 'PROXY';
     
     // Process rules that should use proxy (META, PROXY)
     // META is a proxy group, PROXY is direct proxy
     if (policy === 'META' || policy === 'PROXY') {
-      rules.push({ type: ruleType, pattern, policy });
-    }
-    // Also handle DOMAIN type (exact match)
-    if (ruleType === 'DOMAIN' && (policy === 'META' || policy === 'PROXY')) {
-      rules.push({ type: 'DOMAIN', pattern, policy });
+      // Only process DOMAIN-related rules that can be converted to PAC
+      if (ruleType === 'DOMAIN-SUFFIX' || ruleType === 'DOMAIN-KEYWORD' || ruleType === 'DOMAIN') {
+        rules.push({ type: ruleType, pattern, policy });
+      }
     }
   }
   
@@ -58,10 +64,22 @@ function parseShadowRocketToPAC(configText, proxyConfig) {
  * @returns {string} PAC script
  */
 function generatePACScript(rules, proxyConfig) {
-  const proxyType = (proxyConfig.type || 'http').toUpperCase();
+  const proxyType = (proxyConfig.type || 'http').toLowerCase();
   const proxyHost = proxyConfig.host || '127.0.0.1';
   const proxyPort = proxyConfig.port || 8080;
-  const proxyString = `${proxyType} ${proxyHost}:${proxyPort}`;
+  
+  // Convert proxy type to PAC format
+  // PAC standard: PROXY for HTTP, HTTPS for HTTPS, SOCKS5 for SOCKS5
+  let pacProxyType;
+  if (proxyType === 'http' || proxyType === 'https') {
+    pacProxyType = 'PROXY'; // Use PROXY for HTTP/HTTPS (standard PAC format)
+  } else if (proxyType === 'socks5' || proxyType === 'socks') {
+    pacProxyType = 'SOCKS5';
+  } else {
+    pacProxyType = 'PROXY'; // Default to PROXY
+  }
+  
+  const proxyString = `${pacProxyType} ${proxyHost}:${proxyPort}`;
   
   // Build domain lists
   const domainSuffixes = [];
@@ -70,18 +88,35 @@ function generatePACScript(rules, proxyConfig) {
   
   for (const rule of rules) {
     if (rule.type === 'DOMAIN-SUFFIX') {
-      const pattern = rule.pattern.toLowerCase();
-      if (!domainSuffixes.includes(pattern)) {
+      let pattern = rule.pattern.toLowerCase();
+      // Convert IDN (Internationalized Domain Names) to ASCII/Punycode if needed
+      // For now, just ensure it's ASCII compatible
+      if (/[^\x00-\x7F]/.test(pattern)) {
+        // If contains non-ASCII, try to convert to Punycode
+        // Note: This is a simplified approach - full Punycode conversion would require a library
+        console.warn(`[ShadowRocket Parser] Domain contains non-ASCII: ${pattern}`);
+        // Remove non-ASCII characters for now
+        pattern = pattern.replace(/[^\x00-\x7F]/g, '');
+      }
+      if (pattern && !domainSuffixes.includes(pattern)) {
         domainSuffixes.push(pattern);
       }
     } else if (rule.type === 'DOMAIN-KEYWORD') {
-      const pattern = rule.pattern.toLowerCase();
-      if (!domainKeywords.includes(pattern)) {
+      let pattern = rule.pattern.toLowerCase();
+      // Ensure ASCII only
+      if (/[^\x00-\x7F]/.test(pattern)) {
+        pattern = pattern.replace(/[^\x00-\x7F]/g, '');
+      }
+      if (pattern && !domainKeywords.includes(pattern)) {
         domainKeywords.push(pattern);
       }
     } else if (rule.type === 'DOMAIN') {
-      const pattern = rule.pattern.toLowerCase();
-      if (!domainExact.includes(pattern)) {
+      let pattern = rule.pattern.toLowerCase();
+      // Ensure ASCII only
+      if (/[^\x00-\x7F]/.test(pattern)) {
+        pattern = pattern.replace(/[^\x00-\x7F]/g, '');
+      }
+      if (pattern && !domainExact.includes(pattern)) {
         domainExact.push(pattern);
       }
     }
@@ -90,48 +125,55 @@ function generatePACScript(rules, proxyConfig) {
   }
   
   // Generate PAC script with optimized matching
-  const pacScript = `
-function FindProxyForURL(url, host) {
+  // Ensure proxyString is properly escaped for template literal
+  const escapedProxyString = proxyString.replace(/'/g, "\\'");
+  
+  const pacScript = `function FindProxyForURL(url, host) {
   // Convert to lowercase for matching
-  const hostLower = host.toLowerCase();
-  const urlLower = url.toLowerCase();
+  var hostLower = host.toLowerCase();
+  var urlLower = url.toLowerCase();
   
   // Exact domain matching
-  const domainExact = ${JSON.stringify(domainExact)};
-  for (let i = 0; i < domainExact.length; i++) {
+  var domainExact = ${JSON.stringify(domainExact)};
+  for (var i = 0; i < domainExact.length; i++) {
     if (hostLower === domainExact[i]) {
-      return '${proxyString}';
+      return '${escapedProxyString}';
     }
   }
   
   // Domain suffix matching (e.g., facebook.com matches www.facebook.com)
-  const domainSuffixes = ${JSON.stringify(domainSuffixes)};
-  for (let i = 0; i < domainSuffixes.length; i++) {
-    const suffix = domainSuffixes[i];
-    if (hostLower === suffix || hostLower.endsWith('.' + suffix)) {
-      return '${proxyString}';
+  var domainSuffixes = ${JSON.stringify(domainSuffixes)};
+  for (var i = 0; i < domainSuffixes.length; i++) {
+    var suffix = domainSuffixes[i];
+    if (hostLower === suffix) {
+      return '${escapedProxyString}';
+    }
+    // Check if host ends with '.' + suffix (compatible with older PAC environments)
+    var suffixWithDot = '.' + suffix;
+    if (hostLower.length >= suffixWithDot.length && 
+        hostLower.substring(hostLower.length - suffixWithDot.length) === suffixWithDot) {
+      return '${escapedProxyString}';
     }
   }
   
   // Domain keyword matching (e.g., facebook matches any domain containing "facebook")
-  const domainKeywords = ${JSON.stringify(domainKeywords)};
-  for (let i = 0; i < domainKeywords.length; i++) {
+  var domainKeywords = ${JSON.stringify(domainKeywords)};
+  for (var i = 0; i < domainKeywords.length; i++) {
     if (hostLower.indexOf(domainKeywords[i]) !== -1) {
-      return '${proxyString}';
+      return '${escapedProxyString}';
     }
   }
   
   // URL keyword matching (check full URL for keywords)
-  for (let i = 0; i < domainKeywords.length; i++) {
+  for (var i = 0; i < domainKeywords.length; i++) {
     if (urlLower.indexOf(domainKeywords[i]) !== -1) {
-      return '${proxyString}';
+      return '${escapedProxyString}';
     }
   }
   
   // Default: Direct connection (as per ShadowRocket config: FINAL,DIRECT)
   return 'DIRECT';
-}
-`.trim();
+}`;
   
   return pacScript;
 }
